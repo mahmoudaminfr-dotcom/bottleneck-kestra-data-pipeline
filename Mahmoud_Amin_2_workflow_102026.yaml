@@ -1,4 +1,4 @@
-﻿id: bottleneck_pipeline
+id: bottleneck_pipeline
 namespace: bottleneck.production
 description: "Pipeline d'orchestration des flux BottleNeck (ETL DuckDB & Python avec Publication Atomique par Lot et Tests Complets)"
 

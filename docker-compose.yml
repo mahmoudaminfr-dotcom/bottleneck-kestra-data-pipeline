@@ -1,9 +1,9 @@
-﻿services:
+services:
   postgres:
     image: postgres:16
-    container_name: p10_kestra_postgres
+    container_name: bottleneck_kestra_postgres
     volumes:
-      - p10-postgres-data:/var/lib/postgresql/data
+      - bottleneck-postgres-data:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-kestra}
       POSTGRES_USER: ${POSTGRES_USER:-kestra}
@@ -18,11 +18,11 @@
 
   kestra:
     image: kestra/kestra:${KESTRA_VERSION:-v2.0.8}
-    container_name: p10_kestra_orchestrator
+    container_name: bottleneck_kestra_orchestrator
     user: "root"
     command: server standalone
     volumes:
-      - p10-kestra-data:/app/storage
+      - bottleneck-kestra-data:/app/storage
       - ./data:/data
     environment:
       KESTRA_CONFIGURATION: |
@@ -59,7 +59,7 @@
         condition: service_healthy
 
 volumes:
-  p10-postgres-data:
-  p10-kestra-data:
+  bottleneck-postgres-data:
+  bottleneck-kestra-data:
 
 
